@@ -1,0 +1,13 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: kanban
+      POSTGRES_PASSWORD: kanban
+      POSTGRES_DB: kanban
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - kanban-data:/var/lib/postgresql/data
+volumes:
+  kanban-data:

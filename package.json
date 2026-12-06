@@ -1,0 +1,50 @@
+{
+  "name": "hyperforce-kanban",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k \"npm run server\" \"vite\"",
+    "build": "vite build",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "server": "node server/index.js",
+    "start": "node server/index.js",
+    "db:deploy": "prisma migrate deploy",
+    "test:smoke": "node scripts/smoke.mjs",
+    "postinstall": "prisma generate"
+  },
+  "dependencies": {
+    "@hello-pangea/dnd": "^18.0.1",
+    "@prisma/client": "^6.19.3",
+    "@reduxjs/toolkit": "^2.16.0",
+    "axios": "^1.18.1",
+    "bcryptjs": "^3.0.3",
+    "concurrently": "^9.2.5",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^7.5.1",
+    "jsonwebtoken": "^9.0.3",
+    "lucide-react": "^1.88.0",
+    "prisma": "^6.19.3",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "react-markdown": "^10.1.0",
+    "react-redux": "^9.3.1",
+    "react-router-dom": "^7.18.2",
+    "recharts": "^2.15.4",
+    "socket.io": "^4.8.4",
+    "socket.io-client": "^4.8.4",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.3",
+    "autoprefixer": "^10.7.1",
+    "oxlint": "^1.71.0",
+    "postcss": "^8.5.34",
+    "tailwindcss": "^3.4.17",
+    "vite": "^8.1.1"
+  }
+}

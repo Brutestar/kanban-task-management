@@ -1,0 +1,86 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url = env("DATABASE_URL")
+}
+enum Status {
+  Pending
+  Processing
+  Done
+}
+enum Priority {
+  Low
+  Medium
+  High
+  Urgent
+}
+enum Role {
+  Admin
+  Member
+}
+model User {
+  id String @id @default(uuid())
+  email String @unique
+  passwordHash String
+  role Role @default(Member)
+  workspaces Workspace[]
+  memberships Membership[]
+  assignments Task[]
+  comments Comment[]
+}
+model Workspace {
+  id String @id @default(uuid())
+  name String
+  ownerId String
+  owner User @relation(fields: [ownerId], references: [id])
+  memberships Membership[]
+  tasks Task[]
+}
+model Membership {
+  workspaceId String
+  userId String
+  role Role @default(Member)
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@id([workspaceId, userId])
+  @@index([userId])
+}
+model Task {
+  id String @id @default(uuid())
+  title String
+  description String @default("")
+  status Status @default(Pending)
+  priority Priority @default(Medium)
+  dueDate DateTime?
+  order Int
+  workspaceId String
+  assigneeId String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  completedAt DateTime?
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  assignee User? @relation(fields: [assigneeId], references: [id], onDelete: SetNull)
+  subtasks Subtask[]
+  comments Comment[]
+  @@unique([workspaceId, status, order])
+}
+model Subtask {
+  id String @id @default(uuid())
+  title String
+  isCompleted Boolean @default(false)
+  taskId String
+  task Task @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  @@index([taskId])
+}
+model Comment {
+  id String @id @default(uuid())
+  content String
+  userId String
+  taskId String
+  createdAt DateTime @default(now())
+  user User @relation(fields: [userId], references: [id])
+  task Task @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  @@index([taskId, createdAt])
+}

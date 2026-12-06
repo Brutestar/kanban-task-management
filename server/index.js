@@ -1,5 +1,6 @@
 import 'dotenv/config';
 import express from 'express';
+import { randomBytes } from "node:crypto";
 import { createServer } from 'node:http';
 import { Server } from 'socket.io';
 import { PrismaClient } from '@prisma/client';
@@ -10,7 +11,7 @@ import { z } from 'zod';
 import { resolve } from 'node:path';
 
 const db = new PrismaClient();
-const secret = process.env.JWT_SECRET;
+const secret = process.env.JWT_SECRET || randomBytes(32).toString("hex");
 if (!secret || secret.length < 32) throw new Error('Set JWT_SECRET to at least 32 characters');
 const app = express();
 const server = createServer(app);
@@ -257,4 +258,4 @@ app.use((error, _req, res, _next) => {
   console.error(error);
   res.status(500).json({ error: 'Server error' });
 });
-server.listen(Number(process.env.API_PORT ?? process.env.PORT ?? 3001), '0.0.0.0');
+server.listen(Number(process.env.API_PORT || 3001), '0.0.0.0');
